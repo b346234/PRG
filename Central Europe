@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 奧捷雙國冬季可愛手帳 | 布拉格 · CK小鎮 · 維也納 · 哈修塔特</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Zen Maru Gothic 可愛圓體 & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Zen Maru Gothic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px), radial-gradient(#FDE68A 1.5px, #FFFDF7 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: #1E293B;
+        }
+        .cute-card {
+            background-color: #FFFFFF;
+            border: 2px solid #E0F2FE;
+            border-radius: 28px;
+            box-shadow: 0 6px 0 #BAE6FD, 0 10px 20px rgba(14, 165, 233, 0.08);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .cute-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #7DD3FC, 0 14px 24px rgba(14, 165, 233, 0.14);
+        }
+        .nav-pill {
+            border-radius: 9999px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid #E0F2FE;
+            background-color: #FFFFFF;
+            color: #0369A1;
+        }
+        .nav-pill:hover {
+            background-color: #F0F9FF;
+            transform: scale(1.04);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #0284C7 !important;
+            box-shadow: 0 4px 0 #0369A1, 0 6px 14px rgba(2, 132, 199, 0.28);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.3s ease-in-out; }
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-floaty { animation: floaty 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased pb-20 selection:bg-sky-200 selection:text-sky-950">
+
+    <!-- ==================== 可愛密碼保護鎖畫面 (預設隱藏，點擊右上角「上鎖」開啟，密碼 1206) ==================== -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] bg-sky-950/50 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div id="lock-card" class="bg-white border-4 border-sky-200 rounded-[32px] max-w-sm w-full p-7 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-sky-400 to-amber-300 text-white flex items-center justify-center text-2xl shadow-md animate-floaty">
+                🧸
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+                ✨ 私人可愛手帳保護中 ✨
+            </span>
+            <h2 class="text-xl font-black text-slate-800 mb-1">2026 奧捷冬季旅行手帳</h2>
+            <p class="text-xs text-slate-500 mb-5">請輸入 4 位數通行密碼（預設 1206）</p>
+
+            <div class="flex justify-center gap-3 mb-4" id="pin-dots">
+                <span class="w-4 h-4 rounded-full border-2 border-sky-300 bg-white transition-all"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-sky-300 bg-white transition-all"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-sky-300 bg-white transition-all"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-sky-300 bg-white transition-all"></span>
+            </div>
+
+            <p id="lock-error" class="text-xs font-bold text-rose-500 h-4 mb-2 opacity-0 transition-opacity">密碼不對喔，再試一次吧 🐾</p>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-[235px] mx-auto mb-4">
+                <button type="button" data-pin="1" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">1</button>
+                <button type="button" data-pin="2" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">2</button>
+                <button type="button" data-pin="3" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">3</button>
+                <button type="button" data-pin="4" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">4</button>
+                <button type="button" data-pin="5" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">5</button>
+                <button type="button" data-pin="6" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">6</button>
+                <button type="button" data-pin="7" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">7</button>
+                <button type="button" data-pin="8" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">8</button>
+                <button type="button" data-pin="9" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">9</button>
+                <button type="button" id="pin-clear-btn" class="rounded-2xl border-2 border-amber-200 bg-amber-100 text-amber-800 py-3 text-xs font-black">清除</button>
+                <button type="button" data-pin="0" class="pin-key rounded-2xl border-2 border-sky-100 bg-sky-50/70 hover:bg-sky-500 hover:text-white py-3 text-lg font-black transition">0</button>
+                <button type="button" id="pin-back-btn" class="rounded-2xl border-2 border-sky-200 bg-sky-100 text-sky-800 py-3 text-sm font-black"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+            <p class="text-[11px] text-slate-400">💡 密碼提示：星宇出發月日 1206</p>
+        </div>
+    </div>
+
+    <!-- 可愛提示氣泡 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-sky-600 text-white border-2 border-white px-5 py-3 rounded-full shadow-xl z-50 flex items-center gap-2 text-xs sm:text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+        <span>✨</span>
+        <span id="toast-msg">已更新</span>
+    </div>
+
+    <!-- 景點照片放大與換圖燈箱 -->
+    <div id="img-modal" class="fixed inset-0 bg-sky-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-xl w-full bg-white rounded-[32px] overflow-hidden shadow-2xl border-4 border-sky-200" id="img-modal-box">
+            <button type="button" id="close-img-modal" aria-label="關閉視窗" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white text-sky-600 border-2 border-sky-200 flex items-center justify-center shadow hover:bg-sky-50 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-gradient-to-b from-sky-50 to-amber-50/50 relative min-h-[240px] flex items-center justify-center overflow-hidden">
+                <div id="modal-art-box" class="w-full h-full flex items-center justify-center"></div>
+                <img id="modal-custom-img" src="" alt="" referrerpolicy="no-referrer" class="w-full max-h-[55vh] object-cover hidden">
+            </div>
+            <div class="p-4 sm:p-5 space-y-3 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 id="modal-caption" class="font-black text-slate-800 text-base"></h4>
+                    <a id="modal-google-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-black inline-flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-brands fa-google"></i> 開啟 Google 實景搜尋
+                    </a>
+                </div>
+                <div class="pt-2 border-t-2 border-dashed border-sky-100 flex flex-wrap gap-2">
+                    <input type="url" id="custom-photo-url" placeholder="貼上圖片網址 (https://...) 可替換此照片 📷" class="flex-1 min-w-[180px] bg-sky-50/70 border-2 border-sky-200 rounded-2xl px-3 py-2 text-xs focus:outline-none focus:border-sky-500">
+                    <button type="button" id="save-photo-btn" class="px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-bold shrink-0 hover:bg-sky-600">
+                        套用網址
+                    </button>
+                    <label class="px-3.5 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-bold shrink-0 cursor-pointer inline-flex items-center gap-1">
+                        <i class="fa-solid fa-upload"></i> 選本機照片
+                        <input type="file" id="upload-photo-file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全螢幕雙語溝通字卡 Modal -->
+    <div id="phrase-modal" class="fixed inset-0 bg-sky-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-white rounded-[32px] p-6 sm:p-8 text-center shadow-2xl border-4 border-sky-200" id="phrase-modal-box">
+            <span id="pm-badge" class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black mb-3"></span>
+            <p id="pm-zh" class="text-sm font-bold text-slate-500 mb-2"></p>
+            <div id="pm-foreign" class="text-2xl sm:text-3xl font-black leading-snug my-4 text-slate-800 break-words"></div>
+            <p id="pm-pronounce" class="text-xs font-bold text-amber-800 bg-amber-50 border-2 border-amber-200 rounded-2xl py-2 px-3.5 inline-block mb-6"></p>
+            <div>
+                <button type="button" id="close-phrase-modal" class="px-7 py-2.5 rounded-full bg-sky-500 text-white text-xs sm:text-sm font-black hover:bg-sky-600 shadow-md">
+                    關閉大字卡 ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 頂端可愛手帳導覽列 ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-amber-300 text-white flex items-center justify-center text-lg shadow-xs">
+                        ✈️
+                    </span>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-black tracking-tight text-slate-800 leading-none">2026 奧捷雙國冬季可愛手帳</h1>
+                        <p class="text-[11px] font-bold text-sky-600 mt-1">🇨🇿 布拉格 · CK小鎮 · 🇦🇹 維也納 · 哈修塔特 6天5夜</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                        ✨ 星宇布拉格進出
+                    </span>
+                    <button type="button" id="lock-trigger-btn" class="px-3 py-1.5 rounded-full border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-[11px]"></i>
+                        <span>上鎖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8 大可愛圓角分頁導覽 -->
+            <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1" aria-label="主功能分頁">
+                <button type="button" data-tab="itinerary" class="tab-btn tab-active nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    📅 每日行程
+                </button>
+                <button type="button" data-tab="tickets" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    🎫 機票跟團
+                </button>
+                <button type="button" data-tab="hotels" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    🏨 住宿導航
+                </button>
+                <button type="button" data-tab="guides" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    🚃 交通攻略
+                </button>
+                <button type="button" data-tab="food" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    🥨 必吃美食
+                </button>
+                <button type="button" data-tab="budget" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    💰 匯率記帳
+                </button>
+                <button type="button" data-tab="checklist" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    🎒 行前清單
+                </button>
+                <button type="button" data-tab="phrasebook" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+                    💬 捷德字卡
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 主內容區域 ==================== -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+        <!-- 頂部可愛旅程概覽 & 出發倒數計時器 -->
+        <section class="cute-card bg-gradient-to-r from-sky-100 via-cyan-50 to-amber-100 p-5 sm:p-7 border-2 border-sky-200">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                <div>
+                    <div class="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-sky-700 border border-sky-200 text-xs font-black mb-3 shadow-2xs">
+                        <span>🇨🇿 布拉格</span>
+                        <span>•</span>
+                        <span>🏡 CK小鎮</span>
+                        <span>•</span>
+                        <span>🇦🇹 維也納</span>
+                        <span>•</span>
+                        <span>🏰 哈修塔特＆奧特城堡</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 mb-1.5">中歐冬季童話 6天5夜手帳 ✨</h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">
+                        ✈️ 星宇航空布拉格進出 ｜ 2026/12/06 – 12/11 ｜ 環狀動線不走回頭路
+                    </p>
+                </div>
+
+                <!-- 可愛倒數計時器 -->
+                <div class="w-full md:w-auto bg-white/90 backdrop-blur-xs border-2 border-sky-200 rounded-3xl p-3.5 sm:p-4 shadow-xs">
+                    <div class="text-[11px] font-black text-sky-600 mb-2 flex items-center gap-1.5">
+                        <span>⏰</span>
+                        <span id="countdown-label">距離星宇航空 12/06 00:10 起飛還有</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center min-w-[235px]">
+                        <div class="bg-sky-50 border border-sky-200 rounded-2xl py-2 px-2.5">
+                            <div id="cd-days" class="text-xl sm:text-2xl font-black text-sky-600 leading-none">--</div>
+                            <div class="text-[10px] font-bold text-slate-500 mt-1">天</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl py-2 px-2.5">
+                            <div id="cd-hours" class="text-xl sm:text-2xl font-black text-amber-600 leading-none">--</div>
+                            <div class="text-[10px] font-bold text-slate-500 mt-1">時</div>
+                        </div>
+                        <div class="bg-cyan-50 border border-cyan-200 rounded-2xl py-2 px-2.5">
+                            <div id="cd-mins" class="text-xl sm:text-2xl font-black text-cyan-600 leading-none">--</div>
+                            <div class="text-[10px] font-bold text-slate-500 mt-1">分</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl py-2 px-2.5">
+                            <div id="cd-secs" class="text-xl sm:text-2xl font-black text-emerald-600 leading-none">--</div>
+                            <div class="text-[10px] font-bold text-slate-500 mt-1">秒</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1. 每日行程區塊 ==================== -->
+        <section id="tab-itinerary" class="tab-content space-y-4">
+            <div class="cute-card p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap gap-1.5" id="country-filters">
+                    <button type="button" data-country="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black bg-sky-500 text-white shadow-xs">🌈 全部 (6天5夜)</button>
+                    <button type="button" data-country="CZ" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">🇨🇿 捷克・布拉格＆CK小鎮</button>
+                    <button type="button" data-country="AT" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">🇦🇹 奧地利・維也納＆哈修塔特</button>
+                </div>
+                <span id="checkin-summary" class="text-xs font-black px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    📍 已打卡 0 站
+                </span>
+            </div>
+
+            <div id="itinerary-list" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== 2. 機票與跟團憑證 ==================== -->
+        <section id="tab-tickets" class="tab-content hidden space-y-5">
+            <div class="cute-card bg-amber-50/90 border-amber-200 p-4 sm:p-5">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shrink-0 text-xl shadow-xs">
+                        🛂
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-black text-slate-800 text-base">申根免簽證 & 奧捷雙國通行提示</h3>
+                            <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800">免簽證 · 備妥住宿與回程機票</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                            捷克與奧地利同屬歐盟申根區，持台灣晶片護照免簽證！過海關隨身備妥：<strong>① 有效護照 ② 奧捷兩國訂房憑證 ③ 星宇航空回程電子機票 ④ 申根旅平險英文證明</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 1: 星宇航空 去程 台北 -> 布拉格 -->
+            <div class="cute-card overflow-hidden cute-card-hover">
+                <div class="bg-sky-100/80 border-b-2 border-sky-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-black text-sky-900 flex items-center gap-2">
+                        ✈️ 星宇航空 STARLUX · 台北桃園 ➔ 布拉格直飛
+                    </span>
+                    <span class="text-xs font-bold bg-white border border-sky-200 text-sky-800 px-3 py-0.5 rounded-full">直飛約 13h 55m</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b-2 border-dashed border-sky-100">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-800">TPE <span class="text-sky-400 mx-1">➔</span> PRG</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5">桃園機場 第二航廈 (T2) ➔ 布拉格瓦茨拉夫·哈維爾機場 (T1)</div>
+                        </div>
+                        <button type="button" data-copy="STARLUX-PRG-2026" data-label="星宇訂位備忘" class="copy-btn px-4 py-2 rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-500 hover:text-white text-sky-900 text-xs font-bold flex items-center gap-1.5 transition">
+                            <span>點擊填入訂位代號</span>
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 text-sm">
+                        <div class="bg-sky-50/60 p-3.5 rounded-2xl border border-sky-100">
+                            <div class="text-[11px] font-bold text-slate-500">出發時間 (台灣)</div>
+                            <div class="font-black text-slate-800 text-base mt-0.5">2026/12/06 00:10</div>
+                            <div class="text-xs font-bold text-sky-600 mt-0.5">桃園 T2 (前一晚 21:30 報到)</div>
+                        </div>
+                        <div class="bg-sky-50/60 p-3.5 rounded-2xl border border-sky-100">
+                            <div class="text-[11px] font-bold text-slate-500">抵達時間 (捷克)</div>
+                            <div class="font-black text-slate-800 text-base mt-0.5">2026/12/06 07:05</div>
+                            <div class="text-xs text-emerald-600 font-bold mt-0.5">早班機抵達！整天都能玩</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-sky-50/60 p-3.5 rounded-2xl border border-sky-100">
+                            <div class="text-[11px] font-bold text-slate-500">托運行李</div>
+                            <div class="font-black text-slate-800 text-base mt-0.5">23kg × 1件 + 手提 7kg</div>
+                            <div class="text-xs text-amber-700 font-bold mt-0.5">星宇航空直飛不轉機</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 2: 維也納跟團 -> 哈修塔特 & 奧特城堡 -->
+            <div class="cute-card overflow-hidden cute-card-hover">
+                <div class="bg-amber-100/80 border-b-2 border-amber-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-2">
+                        🏰 維也納跟團一日遊 · 哈修塔特 ＆ 奧特城堡 (Schloss Ort)
+                    </span>
+                    <span class="text-xs font-bold bg-white border border-amber-200 text-amber-800 px-3 py-0.5 rounded-full">Day 4 (12/09 週三)</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b-2 border-dashed border-amber-100">
+                        <div>
+                            <div class="text-lg sm:text-xl font-black text-slate-800">Vienna ➔ Schloss Ort (奧特城堡) ➔ Hallstatt (哈修塔特)</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5">維也納國家歌劇院集合出發 · 專車巴士＋專業導覽（全程約 12.5 小時）</div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://www.getyourguide.com/s/?q=Hallstatt+Schloss+Ort+from+Vienna" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-black flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-ticket"></i> GetYourGuide 查團
+                            </a>
+                            <a href="https://www.klook.com/zh-TW/search/result/?query=%E5%93%88%E4%BF%AE%E5%A1%94%E7%89%B9%20%E7%B6%AD%E4%B9%9F%E7%B4%8D" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl border-2 border-amber-300 bg-white hover:bg-amber-50 text-amber-900 text-xs font-black flex items-center gap-1.5 transition">
+                                Klook 查中文團 ↗
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-xs sm:text-sm">
+                        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100">
+                            <div class="font-black text-amber-900 mb-1">① 集合地點與時間</div>
+                            <p class="text-slate-700">07:30 維也納國家歌劇院旁（Operngasse 8）報到出發。</p>
+                        </div>
+                        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100">
+                            <div class="font-black text-amber-900 mb-1">② 特勞恩湖・奧特城堡</div>
+                            <p class="text-slate-700">走過長木橋登上湖心白色水上城堡 Schloss Ort 拍照。</p>
+                        </div>
+                        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100">
+                            <div class="font-black text-amber-900 mb-1">③ 世界遺產・哈修塔特</div>
+                            <p class="text-slate-700">停留約 2.5–3 小時自由漫步湖畔與明信片觀景點。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 3: 奧捷跨國交通 & 星宇回程 -->
+            <div class="cute-card overflow-hidden cute-card-hover">
+                <div class="bg-emerald-100/80 border-b-2 border-emerald-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-black text-emerald-950 flex items-center gap-2">
+                        🚄 跨國交通與星宇航空回程 · 布拉格 ➔ 台北
+                    </span>
+                    <span class="text-xs font-bold bg-white border border-emerald-200 text-emerald-800 px-3 py-0.5 rounded-full">Day 5 - Day 6</span>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="font-black text-slate-800 mb-1">Day 3：布拉格 ➔ CK小鎮 ➔ 維也納</div>
+                            <p class="text-slate-600 leading-relaxed">上午搭 RegioJet 巴士去 CK 小鎮（約 €10）；傍晚搭 <strong>CK Shuttle 門到門接駁車</strong>直達維也納飯店（約 €45–55），免拉行李轉車！</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="font-black text-slate-800 mb-1">Day 5 傍晚：維也納 ➔ 布拉格高鐵</div>
+                            <p class="text-slate-600 leading-relaxed">搭乘 <strong>ÖBB Railjet 跨國高鐵</strong>（Wien Hbf ➔ Praha hl.n.，車程 4 小時，早鳥票約 €19–35），提早回布拉格住一晚最安心。</p>
+                        </div>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-200 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div>
+                            <div class="text-xs font-black text-sky-700">✈️ Day 6 回程班機：星宇航空 STARLUX (PRG ➔ TPE)</div>
+                            <div class="font-black text-slate-800 text-base mt-0.5">2026/12/11 10:20 布拉格 T1 起飛 ➔ 12/12 05:10 抵達桃園 T2</div>
+                            <div class="text-xs text-slate-600 mt-0.5">務必於 07:20 抵達布拉格機場 T1 辦理奧捷雙國統一退稅與托運。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 住宿導航區塊 ==================== -->
+        <section id="tab-hotels" class="tab-content hidden space-y-5">
+            <div class="cute-card p-5 cute-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-800 border border-sky-200 mb-2">🇨🇿 布拉格 (第 1–2 晚) · 12/06 - 12/08</span>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-800">OREA Hotel Andel's Praha</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">布拉格安德爾奧雷亞酒店（緊鄰前往 CK 小鎮巴士總站！）</p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/vymmkJWW7r8Qtztq7" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-black flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                    </a>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                    距離地鐵黃線 B <strong>Anděl 站</strong>與前往 CK 小鎮的 <strong>Na Knížecí 巴士總站</strong>步行僅 3 分鐘！Day 3 早上退房後走過去就能直接上巴士去童話小鎮，超級順路。
+                </p>
+            </div>
+
+            <div class="cute-card p-5 cute-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200 mb-2">🇦🇹 維也納 (第 3–4 晚) · 12/08 - 12/10</span>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-800">Motel One Wien-Staatsoper (或維也納中央車站周邊飯店)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">推薦入住國家歌劇院或中央車站旁（跟團集合與搭高鐵最方便）</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Motel+One+Wien-Staatsoper" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-black flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                    </a>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100">
+                    Day 3 傍晚 CK Shuttle 接駁車可直接送到飯店門口；Day 4 早上步行 3 分鐘即可抵達「哈修塔特＆奧特城堡一日遊」集合點（維也納國家歌劇院旁）。
+                </p>
+            </div>
+
+            <div class="cute-card p-5 cute-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200 mb-2">🇨🇿 布拉格 (第 5 晚) · 12/10 - 12/11</span>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-800">Falkensteiner Hotel Prague (布拉格中央車站旁)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">步行 3 分鐘到火車站與 Airport Express 機場快線站</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Falkensteiner+Hotel+Prague" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                    </a>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-100">
+                    Day 5 晚上從維也納搭高鐵抵達布拉格中央車站後步行 3 分鐘即達，Day 6 一早直接在車站門口搭 <strong>Airport Express (AE)</strong> 直達機場 T1 搭星宇航空！
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 交通攻略區塊 ==================== -->
+        <section id="tab-guides" class="tab-content hidden space-y-5">
+            <div class="cute-card p-5">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 font-black text-xs">🇨🇿 布拉格 & CK小鎮交通</span>
+                    <h3 class="text-lg font-black text-slate-800">PID Lítačka 與巴士接駁攻略</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-100">
+                        <h4 class="font-black text-slate-800 text-base mb-2">布拉格市區＆機場交通</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>官方 App 購票：</strong>下載 <strong>PID Lítačka</strong>，24 小時通票 <strong>120 Kč</strong>（地鐵、電車、公車通用），啟用後 2 分鐘生效免打票。</li>
+                            <li>• <strong>Airport Express (AE)：</strong>布拉格中央車站直達機場 T1/T2，車程約 35 分鐘，票價 <strong>100 Kč</strong>（上車可直接刷信用卡）。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-100">
+                        <h4 class="font-black text-slate-800 text-base mb-2">布拉格 ➔ CK小鎮 ➔ 維也納</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>去程 (布拉格 ➔ CK)：</strong>搭 <strong>RegioJet 黃色巴士</strong>（Na Knížecí 出發），車上有熱飲與螢幕，約 2 小時 55 分。</li>
+                            <li>• <strong>跨國 (CK ➔ 維也納)：</strong>預訂 <strong>CK Shuttle</strong> 商務休旅接駁，直接從 CK 小鎮送達維也納飯店門口！</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cute-card p-5">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-black text-xs">🇦🇹 維也納交通</span>
+                    <h3 class="text-lg font-black text-slate-800">維也納地鐵 & 跨國高鐵攻略</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+                        <h4 class="font-black text-slate-800 text-base mb-2">維也納市區交通票券</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>WienMobil App：</strong>購買 <strong>48 小時通票 (€14.10)</strong>，可無限搭乘地鐵 U-Bahn（U1–U6）、路面電車與公車。</li>
+                            <li>• <strong>主要景點路線：</strong>美泉宮搭 <strong>U4 綠線</strong>（Schönbrunn 站）；霍夫堡皇宮搭 <strong>U3 橘線</strong>（Herrengasse 站）。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+                        <h4 class="font-black text-slate-800 text-base mb-2">維也納 ➔ 布拉格高鐵</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>ÖBB Railjet 列車：</strong>提前 1–2 個月上 ÖBB 官網預訂早鳥票（Sparschiene），二等座僅約 <strong>€19.90</strong>，建議加購 €3 劃位費。</li>
+                            <li>• 沿途風景優美，列車設有餐車與免費 Wi-Fi。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 必吃美食區塊 ==================== -->
+        <section id="tab-food" class="tab-content hidden space-y-4">
+            <div class="cute-card p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-black text-slate-800 text-base sm:text-lg">🥨 奧捷雙國必吃美食 & 百年咖啡館</h3>
+                    <p class="text-xs text-slate-500">精選布拉格烤豬腳、CK地窖烤肋排、維也納炸牛排與薩赫蛋糕</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" data-food-country="all" class="food-filter px-3.5 py-1.5 rounded-full text-xs font-black bg-sky-500 text-white">全部</button>
+                    <button type="button" data-food-country="CZ" class="food-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700">🇨🇿 捷克</button>
+                    <button type="button" data-food-country="AT" class="food-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700">🇦🇹 奧地利</button>
+                </div>
+            </div>
+
+            <div id="food-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== 6. 匯率換算與旅遊記帳 ==================== -->
+        <section id="tab-budget" class="tab-content hidden space-y-5">
+            <div class="cute-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+                        💰 奧捷雙幣即時換算器
+                    </h3>
+                    <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">參考匯率：1 Kč ≈ NT$1.42 ｜ €1 ≈ NT$36.2</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-sky-50/70 p-3.5 rounded-2xl border-2 border-sky-100">
+                        <label class="text-xs font-bold text-slate-600 block mb-1">1. 輸入外幣金額</label>
+                        <input type="number" id="fx-amount" value="350" min="0" step="0.1" class="w-full bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-base font-black text-slate-800 focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div class="bg-sky-50/70 p-3.5 rounded-2xl border-2 border-sky-100">
+                        <label class="text-xs font-bold text-slate-600 block mb-1">2. 選擇幣別</label>
+                        <select id="fx-currency" class="w-full bg-white border-2 border-sky-200 rounded-xl px-3 py-2.5 text-sm font-black text-slate-800 focus:outline-none focus:border-sky-500">
+                            <option value="CZK">🇨🇿 捷克克朗 CZK (Kč)</option>
+                            <option value="EUR">🇦🇹 歐元 EUR (€)</option>
+                        </select>
+                    </div>
+                    <div class="bg-gradient-to-br from-sky-500 to-cyan-500 text-white p-3.5 rounded-2xl flex flex-col justify-center shadow-xs">
+                        <span class="text-[11px] text-sky-100 font-bold">約合新台幣 (TWD)</span>
+                        <div id="fx-result" class="text-2xl font-black mt-0.5">NT$ 497</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cute-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-dashed border-sky-100">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-slate-800">📒 隨身花費記帳本（自動儲存）</h3>
+                        <p class="text-xs text-slate-500">記錄餐飲、交通、門票與購物支出，自動換算台幣總額</p>
+                    </div>
+                    <div class="bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-black text-emerald-800" id="total-expense-badge">
+                        累計花費：NT$ 0
+                    </div>
+                </div>
+
+                <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+                    <input type="text" id="exp-title" placeholder="項目名稱（如：老城廣場熱紅酒）" required class="sm:col-span-5 bg-sky-50/60 border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-sky-500">
+                    <input type="number" id="exp-amount" placeholder="金額" step="0.01" min="0.01" required class="sm:col-span-3 bg-sky-50/60 border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-sky-500">
+                    <select id="exp-curr" class="sm:col-span-2 bg-sky-50/60 border-2 border-sky-200 rounded-2xl px-2.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-500">
+                        <option value="CZK">Kč CZK</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="TWD">NT$ TWD</option>
+                    </select>
+                    <button type="submit" class="sm:col-span-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white py-2.5 text-xs sm:text-sm font-black shadow-xs">
+                        + 記一筆
+                    </button>
+                </form>
+
+                <div id="expense-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. 行前清單區塊 ==================== -->
+        <section id="tab-checklist" class="tab-content hidden space-y-5">
+            <div class="cute-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-dashed border-sky-100">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-800">🎒 奧捷冬季行前準備 & 打包清單</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">勾選進度會自動儲存在您的裝置瀏覽器中</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="checklist-progress" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
+                            已完成 0 / 0
+                        </span>
+                        <button type="button" id="reset-checklist-btn" class="px-3 py-1 rounded-full border-2 border-sky-200 hover:bg-sky-50 text-xs font-bold text-sky-700">
+                            重設
+                        </button>
+                    </div>
+                </div>
+
+                <form id="custom-task-form" class="flex gap-2 mb-5">
+                    <input type="text" id="new-task-input" placeholder="新增自訂待辦或行李項目（如：暖暖包、菠丹妮清單）..." class="flex-1 bg-sky-50/60 border-2 border-sky-200 rounded-2xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-sky-500">
+                    <button type="submit" class="px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs sm:text-sm font-black shrink-0 hover:bg-sky-600">
+                        + 新增
+                    </button>
+                </form>
+
+                <div id="checklist-container" class="space-y-5"></div>
+            </div>
+
+            <div class="cute-card p-5">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-base font-black text-slate-800">📝 隨身旅遊筆記本（自動保存）</h3>
+                    <span id="note-status" class="text-[11px] font-bold text-emerald-600">✓ 已自動儲存</span>
+                </div>
+                <textarea id="personal-notes" rows="4" placeholder="在這裡記下菠丹妮精油清單、莫札特巧克力數量、或星宇訂位代號..." class="w-full bg-sky-50/60 border-2 border-sky-200 rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:bg-white focus:border-sky-500"></textarea>
+            </div>
+        </section>
+
+        <!-- ==================== 8. 捷克語・德語雙語溝通字卡 ==================== -->
+        <section id="tab-phrasebook" class="tab-content hidden space-y-4">
+            <div class="cute-card p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-black text-slate-800 text-base sm:text-lg">💬 捷克語 · 德語 隨身溝通大字卡</h3>
+                    <p class="text-xs text-slate-500">點擊任意字卡可放大成全螢幕大字卡，直接出示給店員或司機看！</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" data-phrase-lang="all" class="phrase-filter px-3.5 py-1.5 rounded-full text-xs font-black bg-sky-500 text-white">全部</button>
+                    <button type="button" data-phrase-lang="CZ" class="phrase-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700">🇨🇿 捷克文</button>
+                    <button type="button" data-phrase-lang="DE" class="phrase-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700">🇦🇹 德文</button>
+                </div>
+            </div>
+
+            <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-4 mt-12 text-center text-xs text-sky-600 font-bold">
+        <p>✨ 2026 奧捷雙國冬季可愛手帳 · 布拉格 · CK小鎮 · 維也納 · 哈修塔特 ✨</p>
+    </footer>
+
+    <script>
+        (function () {
+            // ==================== 真實地景圖片自動解析與高可靠度圖庫 ====================
+            const wikiTitleMap = {
+                airport: 'Václav Havel Airport Prague',
+                oldtown: 'Old Town Square (Prague)',
+                praguecastle: 'Prague Castle',
+                charlesbridge: 'Charles Bridge',
+                cktown: 'Český Krumlov',
+                vienna_market: 'Rathaus, Vienna',
+                schlossort: 'Schloss Ort',
+                hallstatt: 'Hallstatt',
+                schonbrunn: 'Schönbrunn Palace',
+                railjet: 'Railjet',
+                food_pork: 'Schweinshaxe',
+                food_trdelnik: 'Trdelník',
+                food_schnitzel: 'Wiener schnitzel',
+                food_cafe: 'Café Central'
+            };
+
+            function resolveRealWikiPhoto(wikiTitle, imgEl) {
+                if (!wikiTitle || !imgEl) return;
+                fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(data => {
+                        const src = data?.originalimage?.source || data?.thumbnail?.source;
+                        if (src) {
+                            imgEl.src = src;
+                            imgEl.style.display = 'block';
+                        }
+                    })
+                    .catch(() => {});
+            }
+
+            // ==================== 密碼鎖模組 ====================
+            const SITE_PIN = '1206';
+            const UNLOCK_KEY = 'czat_cute_trip_2026_locked_v1';
+            let pinBuffer = '';
+
+            function updatePinDots() {
+                const dots = document.querySelectorAll('#pin-dots span');
+                dots.forEach((dot, idx) => {
+                    dot.style.backgroundColor = idx < pinBuffer.length ? '#0284C7' : '#FFFFFF';
+                });
+            }
+
+            function handlePinDigit(digit) {
+                if (pinBuffer.length >= 4) return;
+                pinBuffer += String(digit);
+                updatePinDots();
+                const errEl = document.getElementById('lock-error');
+                if (errEl) errEl.classList.add('opacity-0');
+
+                if (pinBuffer.length === 4) {
+                    setTimeout(() => {
+                        if (pinBuffer === SITE_PIN) {
+                            try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+                            document.getElementById('lock-screen').classList.add('hidden');
+                            showToast('解鎖成功，歡迎打開手帳 ✨');
+                        } else {
+                            if (errEl) errEl.classList.remove('opacity-0');
+                            const card = document.getElementById('lock-card');
+                            card.classList.remove('animate-shake');
+                            void card.offsetWidth;
+                            card.classList.add('animate-shake');
+                            pinBuffer = '';
+                            updatePinDots();
+                        }
+                    }, 120);
+                }
+            }
+
+            document.querySelectorAll('.pin-key').forEach(btn => {
+                btn.addEventListener('click', () => handlePinDigit(btn.dataset.pin));
+            });
+
+            document.getElementById('pin-clear-btn').addEventListener('click', () => {
+                pinBuffer = '';
+                updatePinDots();
+                document.getElementById('lock-error').classList.add('opacity-0');
+            });
+
+            document.getElementById('pin-back-btn').addEventListener('click', () => {
+                pinBuffer = pinBuffer.slice(0, -1);
+                updatePinDots();
+                document.getElementById('lock-error').classList.add('opacity-0');
+            });
+
+            document.getElementById('lock-trigger-btn').addEventListener('click', () => {
+                try { sessionStorage.setItem(UNLOCK_KEY, 'locked'); } catch (e) {}
+                pinBuffer = '';
+                updatePinDots();
+                document.getElementById('lock-screen').classList.remove('hidden');
+            });
+
+            try {
+                if (sessionStorage.getItem(UNLOCK_KEY) === 'locked') {
+                    document.getElementById('lock-screen').classList.remove('hidden');
+                }
+            } catch (e) {}
+
+            // ==================== 倒數計時器 (2026/12/06 00:10 星宇桃園起飛) ====================
+            function updateCountdown() {
+                const targetDate = new Date("2026-12-06T00:10:00+08:00").getTime();
+                const diff = targetDate - Date.now();
+                if (diff <= 0) {
+                    document.getElementById("countdown-label").textContent = "✈️ 星宇之旅已經展開！祝您一路順風";
+                    ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(id => {
+                        document.getElementById(id).textContent = "00";
+                    });
+                    return;
+                }
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                document.getElementById("cd-days").textContent = days;
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("cd-mins").textContent = String(mins).padStart(2, '0');
+                document.getElementById("cd-secs").textContent = String(secs).padStart(2, '0');
+            }
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // ==================== 6天5夜 奧捷雙國完整行程資料 ====================
+            const itineraryData = [
+                {
+                    day: "Day 1", date: "2026/12/06 (日)", country: "CZ", city: "台北 ➔ 捷克・布拉格 (老城廣場聖誕市集)",
+                    twTime: "00:10 起飛 ➔ 07:05 抵達布拉格",
+                    events: [
+                        {
+                            id: "czat6_d1_e1", time: "07:10 - 10:30", title: "星宇航空抵達布拉格機場 (PRG T1) ➔ 飯店寄放行李",
+                            desc: "星宇早班機抵達！手機 PID Lítačka App 購票，搭 191 號公車直達 Anděl 站，先將行李寄放於 OREA Hotel Andel's 櫃檯 🧳。",
+                            tag: "✈️ 星宇直飛", mustGo: false,
+                            artType: "airport",
+                            realImg: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Terminal_1_of_Prague_Airport.jpg/800px-Terminal_1_of_Prague_Airport.jpg",
+                            imgQuery: "Prague Vaclav Havel Airport",
+                            spotMap: "https://maps.app.goo.gl/vymmkJWW7r8Qtztq7",
+                            stations: [{ name: "Anděl 地鐵站 (黃線 B / 191公車)", url: "https://www.google.com/maps/search/?api=1&query=Andel+Metro+Station+Prague" }]
+                        },
+                        {
+                            id: "czat6_d1_e2", time: "11:30 - 20:30", title: "老城廣場 (Old Town Square) 聖誕市集 & 天文鐘整點報時",
+                            desc: "悠閒漫步火藥塔、老城廣場巨型聖誕樹點燈與提恩教堂夜景，品嚐炭火現烤肉桂捲 Trdelník 與香料熱紅酒 🎄。",
+                            tag: "🎄 聖誕市集", mustGo: true,
+                            artType: "oldtown",
+                            realImg: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Starom%C4%9Bstsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD_v_Praze_o_V%C3%A1noc%C3%ADch.jpg/800px-Starom%C4%9Bstsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD_v_Praze_o_V%C3%A1noc%C3%ADch.jpg",
+                            imgQuery: "Prague Old Town Square Christmas Market",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Old+Town+Square+Prague",
+                            stations: [{ name: "Staroměstská 老城站 (綠線 A)", url: "https://www.google.com/maps/search/?api=1&query=Staromestska+Metro+Station+Prague" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 2", date: "2026/12/07 (一)", country: "CZ", city: "捷克・布拉格 (布拉格城堡與查理大橋)",
+                    twTime: "當地 09:00 = 台灣 16:00",
+                    events: [
+                        {
+                            id: "czat6_d2_e1", time: "09:00 - 13:00", title: "布拉格城堡 (Prague Castle) ➔ 聖維特大教堂 ➔ 黃金巷",
+                            desc: "搭乘 22 號復古路面電車上山，參觀世界最大古城堡建築群、哥德式彩繪玻璃聖維特大教堂與可愛的黃金巷彩色小屋 🏰。",
+                            tag: "🏰 世界遺產城堡", mustGo: true,
+                            artType: "praguecastle",
+                            realImg: "https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Pra%C5%BEsk%C3%BD_hrad_z_Letn%C3%A9.jpg/800px-Pra%C5%BEsk%C3%BD_hrad_z_Letn%C3%A9.jpg",
+                            imgQuery: "Prague Castle St Vitus Cathedral",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Prague+Castle",
+                            stations: [{ name: "Pražský hrad 電車站 (22號電車)", url: "https://www.google.com/maps/search/?api=1&query=Prazsky+hrad+tram+stop+Prague" }]
+                        },
+                        {
+                            id: "czat6_d2_e2", time: "13:30 - 18:30", title: "小城區烤豬腳午餐 ➔ 查理大橋 (Charles Bridge) 黃昏漫步",
+                            desc: "中午於橋畔名店 Pork's 享用脆皮烤豬腳與皮爾森生啤，下午散步走過三十尊聖人雕像的查理大橋，順逛哈維爾市集與菠丹妮 🛍️。",
+                            tag: "🌉 經典地標", mustGo: true,
+                            artType: "charlesbridge",
+                            realImg: "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Karl%C5%AFv_most_a_Mal%C3%A1_Strana.jpg/800px-Karl%C5%AFv_most_a_Mal%C3%A1_Strana.jpg",
+                            imgQuery: "Charles Bridge Prague sunset",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Charles+Bridge+Prague",
+                            stations: [{ name: "Malostranská 小城站 (綠線 A / 電車)", url: "https://www.google.com/maps/search/?api=1&query=Malostranska+Metro+Station+Prague" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 3", date: "2026/12/08 (二)", country: "CZ", city: "捷克童話古城・庫倫洛夫 (CK小鎮) ➔ 傍晚直達維也納",
+                    twTime: "順路南下不走回頭路",
+                    events: [
+                        {
+                            id: "czat6_d3_e1", time: "08:00 - 15:45", title: "庫倫洛夫 (Český Krumlov · CK 小鎮) 童話古城與彩繪塔漫步",
+                            desc: "飯店旁 Na Knížecí 站搭 RegioJet 巴士直達（約 2h 55m）！漫步被伏爾塔瓦河環繞的紅瓦童話古城、克魯姆洛夫城堡彩繪塔與斗篷橋全景機位，午餐必吃地窖炭烤豬肋排 🧸！",
+                            tag: "🏡 童話古城", mustGo: true,
+                            artType: "cktown",
+                            realImg: "https://images.unsplash.com/photo-1563284223-333497472e88?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%C4%8Cesk%C3%BD_Krumlov_-_panoramio_%2811%29.jpg/800px-%C4%8Cesk%C3%BD_Krumlov_-_panoramio_%2811%29.jpg",
+                            imgQuery: "Cesky Krumlov winter castle view",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Cesky+Krumlov+Castle",
+                            stations: [
+                                { name: "Na Knížecí 巴士站 (布拉格出發)", url: "https://www.google.com/maps/search/?api=1&query=Na+Knizeci+bus+station+Prague" },
+                                { name: "斗篷橋 Cloak Bridge 觀景點", url: "https://www.google.com/maps/search/?api=1&query=Cloak+Bridge+Cesky+Krumlov" }
+                            ]
+                        },
+                        {
+                            id: "czat6_d3_e2", time: "16:00 - 20:30", title: "搭乘 CK Shuttle 跨國接駁直達維也納飯店 ➔ 維也納市政廳聖誕市集",
+                            desc: "直接從 CK 小鎮搭乘 CK Shuttle 跨國接駁車（約 3 小時門到門直達維也納 Motel One 飯店），晚上逛維也納市政廳廣場聖誕市集喝熱紅酒 🍷！",
+                            tag: "🚐 門到門接駁", mustGo: true,
+                            artType: "vienna_market",
+                            realImg: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Wien_-_Rathaus%2C_Christkindlmarkt_%282%29.JPG/800px-Wien_-_Rathaus%2C_Christkindlmarkt_%282%29.JPG",
+                            imgQuery: "Wiener Christkindlmarkt Rathausplatz",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Wiener+Christkindlmarkt+Rathausplatz",
+                            stations: [
+                                { name: "CK Shuttle 跨國接駁預訂", url: "https://www.ckshuttle.cz/bus-cesky-krumlov-to-vienna/" },
+                                { name: "Rathaus 市政廳聖誕市集 (U2)", url: "https://www.google.com/maps/search/?api=1&query=Wiener+Christkindlmarkt+Rathausplatz" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 4", date: "2026/12/09 (三)", country: "AT", city: "奧地利湖區・哈修塔特 ＆ 奧特城堡超值一日跟團遊",
+                    twTime: "當地 07:30-20:30 = 台灣 14:30 - 隔日 03:30",
+                    events: [
+                        {
+                            id: "czat6_d4_e1", time: "07:30 - 11:30", title: "維也納出發跟團 ➔ 第一站：特勞恩湖水上「奧特城堡 (Schloss Ort)」",
+                            desc: "搭乘一日遊旅遊巴士深入湖區，首站造訪建於特勞恩湖（Traunsee）湖心小島上的白色水上城堡「奧特城堡」，走過浪漫木橋拍雪景 ❄️。",
+                            tag: "🏰 水上城堡跟團", mustGo: true,
+                            artType: "schlossort",
+                            realImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Gmunden_-_Schloss_Ort_3.jpg/800px-Gmunden_-_Schloss_Ort_3.jpg",
+                            fallbackImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+                            imgQuery: "Schloss Ort Gmunden Austria winter",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Schloss+Ort+Gmunden+Austria",
+                            stations: [
+                                { name: "維也納國家歌劇院集合點 (Karlsplatz 站)", url: "https://www.google.com/maps/search/?api=1&query=Vienna+State+Opera" },
+                                { name: "預訂哈修塔特+奧特城堡一日團", url: "https://www.getyourguide.com/s/?q=Hallstatt+Schloss+Ort+from+Vienna" }
+                            ]
+                        },
+                        {
+                            id: "czat6_d4_e2", time: "12:30 - 20:30", title: "第二站：世界文化遺產「哈修塔特 (Hallstatt)」湖畔仙境漫步 ➔ 返回維也納",
+                            desc: "漫步世界最美湖畔小鎮，前往明信片經典角度拍攝教堂尖塔與雪山湖景，品嚐湖區烤鱒魚，傍晚搭專車返回維也納享用百年炸牛排 🦢！",
+                            tag: "🏔️ 世界遺產湖區", mustGo: true,
+                            artType: "hallstatt",
+                            realImg: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Hallstatt_300.jpg/800px-Hallstatt_300.jpg",
+                            imgQuery: "Hallstatt Austria winter lake",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Classic+Village+Viewpoint+Hallstatt",
+                            stations: [{ name: "哈修塔特經典明信片觀景點", url: "https://www.google.com/maps/search/?api=1&query=Classic+Village+Viewpoint+Hallstatt" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 5", date: "2026/12/10 (四)", country: "AT", city: "維也納皇室雙宮 (美泉宮＆霍夫堡皇宮) ➔ 搭高鐵返布拉格",
+                    twTime: "高鐵 4 小時返抵布拉格",
+                    events: [
+                        {
+                            id: "czat6_d5_e1", time: "09:00 - 16:00", title: "美泉宮 (Schönbrunn Palace) 夏宮城堡 ➔ 霍夫堡皇宮 ➔ 中央咖啡館",
+                            desc: "上午搭地鐵綠線 U4 參觀哈布斯堡皇室夏宮「美泉宮」與聖誕市集，午後前往市中心冬宮「霍夫堡皇宮」、聖史蒂芬大教堂與維也納中央咖啡館喝下午茶 ☕。",
+                            tag: "👑 皇室雙宮巡禮", mustGo: true,
+                            artType: "schonbrunn",
+                            realImg: "https://images.unsplash.com/photo-1573455494060-c5595004fb6c?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Schloss_Sch%C3%B6nbrunn_Wien_2014_%282%29.jpg/800px-Schloss_Sch%C3%B6nbrunn_Wien_2014_%282%29.jpg",
+                            imgQuery: "Schonbrunn Palace Vienna winter",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Schonbrunn+Palace+Vienna",
+                            stations: [
+                                { name: "Schönbrunn 美泉宮站 (綠線 U4)", url: "https://www.google.com/maps/search/?api=1&query=Schonbrunn+U-Bahn+Vienna" },
+                                { name: "Herrengasse 霍夫堡皇宮站 (橘線 U3)", url: "https://www.google.com/maps/search/?api=1&query=Herrengasse+U-Bahn+Vienna" }
+                            ]
+                        },
+                        {
+                            id: "czat6_d5_e2", time: "17:10 - 21:30", title: "搭乘 ÖBB Railjet 跨國高鐵從維也納返回布拉格中央車站",
+                            desc: "傍晚從維也納中央車站（Wien Hbf）搭乘直達高鐵返回布拉格（車程約 4 小時），入住車站旁飯店輕鬆整理戰利品 🚄。",
+                            tag: "🚄 返回布拉格", mustGo: true,
+                            artType: "railjet",
+                            realImg: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%C3%96BB_Railjet_1116_249_Wien_Hbf.jpg/800px-%C3%96BB_Railjet_1116_249_Wien_Hbf.jpg",
+                            imgQuery: "OBB Railjet train Vienna",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Praha+hlavni+nadrazi",
+                            stations: [
+                                { name: "Wien Hbf 維也納中央車站", url: "https://www.google.com/maps/search/?api=1&query=Wien+Hauptbahnhof" },
+                                { name: "Praha hl.n. 布拉格中央車站", url: "https://www.google.com/maps/search/?api=1&query=Praha+hlavni+nadrazi" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 6", date: "2026/12/11 (五)", country: "CZ", city: "布拉格機場 (PRG T1) 退稅 ➔ 星宇航空直飛台北",
+                    twTime: "10:20 起飛 ➔ 12/12 05:10 抵台",
+                    events: [
+                        {
+                            id: "czat6_d6_e1", time: "07:00 - 10:20", title: "搭乘 Airport Express 直達布拉格機場 T1 ➔ 辦理歐盟統一退稅與登機",
+                            desc: "於布拉格中央車站門口搭乘 AE 機場直達巴士（約 35 分鐘），攜帶捷克、奧地利所有退稅單與戰利品至 T1 海關櫃檯蓋章，隨後搭乘星宇航空直飛返抵台北桃園 ✈️！",
+                            tag: "🛫 星宇直飛返台", mustGo: true,
+                            artType: "airport",
+                            realImg: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=800&q=80",
+                            fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Terminal_1_of_Prague_Airport.jpg/800px-Terminal_1_of_Prague_Airport.jpg",
+                            imgQuery: "Prague Airport Terminal 1",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Vaclav+Havel+Airport+Prague+Terminal+1",
+                            stations: [{ name: "Airport Express 機場巴士站 (Praha hl.n.)", url: "https://www.google.com/maps/search/?api=1&query=Airport+Express+bus+stop+Praha+hlavni+nadrazi" }]
+                        }
+                    ]
+                }
+            ];
+
+            const STATE_KEY = 'czat_cute_trip_2026_state_v1';
+            function loadAppState() {
+                try {
+                    return JSON.parse(localStorage.getItem(STATE_KEY)) || { checkins: {}, notes: {}, customPhotos: {} };
+                } catch (e) {
+                    return { checkins: {}, notes: {}, customPhotos: {} };
+                }
+            }
+            function saveAppState(state) {
+                try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            let activePhotoEventId = null;
+
+            function renderItinerary(filter = 'all') {
+                const container = document.getElementById('itinerary-list');
+                container.innerHTML = '';
+                const state = loadAppState();
+
+                const checkedCount = Object.values(state.checkins).filter(Boolean).length;
+                document.getElementById('checkin-summary').textContent = `📍 已打卡 ${checkedCount} 站`;
+
+                const filtered = filter === 'all' ? itineraryData : itineraryData.filter(d => d.country === filter);
+                const headerBadge = {
+                    CZ: 'bg-sky-100/80 text-sky-900 border-sky-200',
+                    AT: 'bg-amber-100/80 text-amber-950 border-amber-200'
+                };
+                const flagMap = { CZ: '🇨🇿', AT: '🇦🇹' };
+
+                filtered.forEach(dayItem => {
+                    const eventsHtml = dayItem.events.map(ev => {
+                        const isChecked = !!state.checkins[ev.id];
+                        const savedNote = state.notes[ev.id] || '';
+                        const customPhoto = state.customPhotos[ev.id] || '';
+                        const activeImg = customPhoto || ev.realImg;
+                        const proxyImg = `https://images.weserv.nl/?url=${encodeURIComponent(ev.realImg.replace(/^https?:\/\//, ''))}&w=800&output=jpg`;
+                        const proxyFallback = ev.fallbackImg ? `https://images.weserv.nl/?url=${encodeURIComponent(ev.fallbackImg.replace(/^https?:\/\//, ''))}&w=800&output=jpg` : '';
+                        const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ev.imgQuery)}`;
+
+                        return `
+                            <div class="relative pl-5 pb-5 last:pb-0 border-l-2 border-dashed border-sky-200 ml-2">
+                                <div class="absolute -left-[8px] top-1.5 w-3.5 h-3.5 rounded-full ${isChecked ? 'bg-emerald-400 ring-4 ring-emerald-100' : 'bg-sky-400 ring-4 ring-sky-100'}"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-sky-50/40 border-2 border-sky-100 rounded-3xl p-4">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                            <span class="text-xs font-black bg-white border border-sky-200 text-sky-800 px-2.5 py-0.5 rounded-full">🕒 ${ev.time}</span>
+                                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200">${ev.tag}</span>
+                                            ${ev.mustGo ? '<span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⭐ 必訪亮點</span>' : ''}
+                                        </div>
+                                        <h4 class="font-black text-slate-800 text-base sm:text-lg leading-snug">${ev.title}</h4>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ev.desc}</p>
+
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                                            ${ev.stations.map(st => `
+                                                <a href="${st.url}" target="_blank" rel="noopener noreferrer"
+                                                   class="px-3 py-1 rounded-full bg-white border border-sky-200 hover:border-sky-500 text-sky-900 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                                    <span>🚃 ${st.name}</span>
+                                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-sky-400"></i>
+                                                </a>
+                                            `).join('')}
+                                            <a href="${ev.spotMap}" target="_blank" rel="noopener noreferrer"
+                                               class="px-3 py-1 rounded-full bg-white border border-sky-200 hover:border-sky-500 text-slate-800 text-xs font-bold inline-flex items-center gap-1 transition">
+                                                <span>📍 景點地圖</span>
+                                            </a>
+                                            <a href="${googleImgUrl}" target="_blank" rel="noopener noreferrer"
+                                               class="px-3 py-1 rounded-full bg-white border border-amber-200 hover:border-amber-500 text-amber-800 text-xs font-bold inline-flex items-center gap-1 transition">
+                                                <i class="fa-brands fa-google"></i>
+                                                <span>看實景</span>
+                                            </a>
+                                            <button type="button" data-checkin-id="${ev.id}"
+                                               class="checkin-toggle px-3 py-1 rounded-full border text-xs font-black inline-flex items-center gap-1 transition ${isChecked ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white text-sky-700 border-sky-200 hover:border-sky-500'}">
+                                                <span>${isChecked ? '✅ 已打卡' : '📌 打卡'}</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="mt-2.5">
+                                            <input type="text" data-note-id="${ev.id}" value="${savedNote.replace(/"/g, '&quot;')}"
+                                                   placeholder="✏️ 點此寫下該景點手帳筆記（如預約號碼、必拍角度）..."
+                                                   class="spot-note-input w-full bg-white/90 border-2 border-dashed border-sky-200 focus:border-solid focus:border-sky-400 rounded-2xl px-3 py-1.5 text-xs text-slate-700 focus:outline-none">
+                                        </div>
+                                    </div>
+
+                                    <!-- 實際景點照片縮圖卡片 -->
+                                    <div class="sm:w-44 md:w-52 shrink-0">
+                                        <div data-photo-id="${ev.id}" data-art-type="${ev.artType}" data-real-src="${activeImg}" data-proxy-src="${proxyImg}" data-fallback-src="${ev.fallbackImg || ''}" data-proxy-fallback="${proxyFallback}" data-photo-title="${ev.title.replace(/"/g, '&quot;')}" data-photo-query="${ev.imgQuery.replace(/"/g, '&quot;')}"
+                                             class="thumb-box group relative rounded-3xl overflow-hidden border-2 border-sky-200 aspect-[16/10] bg-gradient-to-br from-sky-100 to-amber-50 cursor-pointer shadow-xs">
+                                            <div class="absolute inset-0 p-3 flex flex-col justify-between text-sky-900 pointer-events-none">
+                                                <span class="text-[10px] font-bold bg-white/85 px-2 py-0.5 rounded-full w-fit border border-sky-200">
+                                                    📷 景點實景
+                                                </span>
+                                                <span class="text-xs font-black leading-snug line-clamp-2 pr-14">${ev.imgQuery}</span>
+                                            </div>
+                                            <img src="${activeImg}" alt="${ev.title}" referrerpolicy="no-referrer"
+                                                 data-art-type="${ev.artType}"
+                                                 data-step="0"
+                                                 data-u1="${ev.fallbackImg || ''}"
+                                                 data-u2="${proxyImg}"
+                                                 data-u3="${proxyFallback}"
+                                                 onerror="window.__handleImgError(this)"
+                                                 class="absolute inset-0 w-full h-full object-cover z-10 group-hover:scale-105 transition-transform duration-300">
+                                            <span class="absolute bottom-2 right-2 z-20 bg-white/95 text-sky-800 border border-sky-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                                                🔍 放大/換圖
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const card = `
+                        <article class="cute-card overflow-hidden">
+                            <div class="px-5 py-3.5 border-b-2 border-sky-100 flex flex-wrap items-center justify-between gap-2 ${headerBadge[dayItem.country]}">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-3 py-1 rounded-full text-xs font-black bg-white text-slate-800 shadow-2xs">
+                                        ${flagMap[dayItem.country]} ${dayItem.day}
+                                    </span>
+                                    <h3 class="font-black text-base sm:text-lg">${dayItem.date} · ${dayItem.city}</h3>
+                                </div>
+                                <span class="text-[11px] font-bold bg-white/90 text-slate-700 px-3 py-1 rounded-full">
+                                    🇹🇼 ${dayItem.twTime}
+                                </span>
+                            </div>
+                            <div class="p-4 sm:p-5">
+                                ${eventsHtml}
+                            </div>
+                        </article>
+                    `;
+                    container.insertAdjacentHTML('beforeend', card);
+                });
+
+                bindItineraryEvents();
+            }
+
+            function bindItineraryEvents() {
+                document.querySelectorAll('.checkin-toggle').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.checkinId;
+                        const state = loadAppState();
+                        state.checkins[id] = !state.checkins[id];
+                        saveAppState(state);
+                        const activeFilter = document.querySelector('.filter-btn.bg-sky-500')?.dataset.country || 'all';
+                        renderItinerary(activeFilter);
+                        showToast(state.checkins[id] ? '耶！完成景點打卡 ✅' : '已取消打卡');
+                    });
+                });
+
+                document.querySelectorAll('.spot-note-input').forEach(inp => {
+                    inp.addEventListener('change', () => {
+                        const id = inp.dataset.noteId;
+                        const state = loadAppState();
+                        state.notes[id] = inp.value.trim();
+                        saveAppState(state);
+                        showToast('手帳筆記已自動儲存 📝');
+                    });
+                });
+
+                document.querySelectorAll('.thumb-box').forEach(box => {
+                    box.addEventListener('click', () => {
+                        activePhotoEventId = box.dataset.photoId;
+                        const artType = box.dataset.artType;
+                        const urls = [box.dataset.realSrc, box.dataset.fallbackSrc, box.dataset.proxySrc, box.dataset.proxyFallback].filter(Boolean);
+                        const title = box.dataset.photoTitle;
+                        const query = box.dataset.photoQuery;
+
+                        const modal = document.getElementById('img-modal');
+                        const artBox = document.getElementById('modal-art-box');
+                        const customImg = document.getElementById('modal-custom-img');
+
+                        artBox.innerHTML = `<div class="p-8 text-center"><div class="text-3xl mb-2">📷</div><p class="font-black text-slate-800 text-sm">${title}</p><p class="text-xs text-slate-500 mt-1">點擊右上角「開啟 Google 實景搜尋」即可直接預覽或貼上圖片網址</p></div>`;
+                        artBox.classList.add('hidden');
+                        customImg.classList.remove('hidden');
+
+                        let step = 0;
+                        customImg.onload = () => {
+                            customImg.classList.remove('hidden');
+                            artBox.classList.add('hidden');
+                        };
+                        customImg.onerror = () => {
+                            step += 1;
+                            if (step < urls.length) {
+                                customImg.src = urls[step];
+                            } else if (!customImg.dataset.wikiTried) {
+                                customImg.dataset.wikiTried = '1';
+                                resolveRealWikiPhoto(wikiTitleMap[artType], customImg);
+                            } else {
+                                customImg.classList.add('hidden');
+                                artBox.classList.remove('hidden');
+                            }
+                        };
+                        delete customImg.dataset.wikiTried;
+                        customImg.src = urls[0] || '';
+
+                        document.getElementById('modal-caption').textContent = title;
+                        document.getElementById('modal-google-link').href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
+                        document.getElementById('custom-photo-url').value = '';
+                        modal.classList.remove('hidden');
+                    });
+                });
+            }
+
+            document.getElementById('save-photo-btn').addEventListener('click', () => {
+                const url = document.getElementById('custom-photo-url').value.trim();
+                if (!url || !activePhotoEventId) return;
+                const state = loadAppState();
+                state.customPhotos[activePhotoEventId] = url;
+                saveAppState(state);
+                document.getElementById('img-modal').classList.add('hidden');
+                const activeFilter = document.querySelector('.filter-btn.bg-sky-500')?.dataset.country || 'all';
+                renderItinerary(activeFilter);
+                showToast('已換上新照片 📷');
+            });
+
+            document.getElementById('upload-photo-file').addEventListener('change', e => {
+                const file = e.target.files?.[0];
+                if (!file || !activePhotoEventId) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const state = loadAppState();
+                    state.customPhotos[activePhotoEventId] = ev.target.result;
+                    saveAppState(state);
+                    document.getElementById('img-modal').classList.add('hidden');
+                    const activeFilter = document.querySelector('.filter-btn.bg-sky-500')?.dataset.country || 'all';
+                    renderItinerary(activeFilter);
+                    showToast('已套用本機照片 📷');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('close-img-modal').addEventListener('click', () => {
+                document.getElementById('img-modal').classList.add('hidden');
+            });
+            document.getElementById('img-modal').addEventListener('click', () => {
+                document.getElementById('img-modal').classList.add('hidden');
+            });
+            document.getElementById('img-modal-box').addEventListener('click', e => e.stopPropagation());
+
+            // ==================== 必吃美食資料與渲染 ====================
+            const foodData = [
+                { country: "CZ", badge: "🇨🇿 布拉格 · 查理大橋旁", name: "Pork's 脆皮烤豬腳名店", dish: "慢烤脆皮豬腳 Pork Knuckle、皮爾森生啤酒 Pilsner Urquell", price: "約 390 - 480 Kč", tip: "靠近查理大橋，外皮酥脆肉質多汁，建議先上官網預約時段。", artType: "food_pork", realImg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Schweinshaxe_mit_Klo%C3%9F_und_Sauerkraut.jpg/800px-Schweinshaxe_mit_Klo%C3%9F_und_Sauerkraut.jpg", map: "https://www.google.com/maps/search/?api=1&query=Pork's+Mostecka+Prague" },
+                { country: "CZ", badge: "🇨🇿 CK小鎮 · 童話地窖餐廳", name: "Krčma v Šatlavské ulici 地窖炭烤", dish: "明火炭烤豬肋排、烤豬膝、捷克黑啤酒", price: "約 350 - 450 Kč", tip: "CK 小鎮最熱門的中世紀地窖餐廳，現場炭火現烤香氣十足！", artType: "food_pork", realImg: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Schweinshaxe_mit_Klo%C3%9F_und_Sauerkraut.jpg/800px-Schweinshaxe_mit_Klo%C3%9F_und_Sauerkraut.jpg", map: "https://www.google.com/maps/search/?api=1&query=Krcma+v+Satlavske+ulici+Cesky+Krumlov" },
+                { country: "CZ", badge: "🇨🇿 布拉格 · 聖誕市集", name: "Trdelník 現烤肉桂捲 & 熱紅酒", dish: "炭火現烤肉桂糖霜捲、Svařák 香料熱紅酒", price: "約 90 - 150 Kč", tip: "十二月老城廣場聖誕市集必買，捧在手裡暖呼呼又可愛。", artType: "food_trdelnik", realImg: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Trdeln%C3%ADk_in_Prague.jpg/800px-Trdeln%C3%ADk_in_Prague.jpg", map: "https://www.google.com/maps/search/?api=1&query=Old+Town+Square+Prague" },
+                { country: "AT", badge: "🇦🇹 維也納 · 百年炸牛排", name: "Figlmüller Wollzeile 巨無霸炸肉排", dish: "比臉還大維也納炸肉排 Schnitzel、馬鈴薯沙拉", price: "約 €22 - €28", tip: "維也納必吃名店，強烈建議提早上官網訂位以免排隊。", artType: "food_schnitzel", realImg: "https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Wiener-Schnitzel02.jpg/800px-Wiener-Schnitzel02.jpg", map: "https://www.google.com/maps/search/?api=1&query=Figlmuller+Wollzeile+Vienna" },
+                { country: "AT", badge: "🇦🇹 維也納 · 世界十大最美咖啡館", name: "Café Central 維也納中央咖啡館", dish: "米朗琪咖啡 Wiener Melange、皇帝煎餅 Kaiserschmarrn", price: "約 €15 - €22", tip: "華麗拱頂建築美到像皇宮，可提前於官網預約下午茶時段。", artType: "food_cafe", realImg: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Caf%C3%A9_Central_Wien_2014.jpg/800px-Caf%C3%A9_Central_Wien_2014.jpg", map: "https://www.google.com/maps/search/?api=1&query=Cafe+Central+Vienna" },
+                { country: "AT", badge: "🇦🇹 維也納 · 國寶巧克力蛋糕", name: "Café Sacher 薩赫飯店咖啡館", dish: "原創薩赫蛋糕 Original Sacher-Torte 配無糖鮮奶油", price: "約 €16 - €20", tip: "位於維也納國家歌劇院對面，哈修塔特跟團集合點就在旁邊！", artType: "food_cafe", realImg: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80", fallbackImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Sachertorte_DSC03027.JPG/800px-Sachertorte_DSC03027.JPG", map: "https://www.google.com/maps/search/?api=1&query=Cafe+Sacher+Wien" }
+            ];
+
+            function renderFood(filter = 'all') {
+                const grid = document.getElementById('food-grid');
+                grid.innerHTML = '';
+                const list = filter === 'all' ? foodData : foodData.filter(f => f.country === filter);
+                list.forEach(item => {
+                    const proxyImg = `https://images.weserv.nl/?url=${encodeURIComponent(item.realImg.replace(/^https?:\/\//, ''))}&w=800&output=jpg`;
+                    const proxyFallback = item.fallbackImg ? `https://images.weserv.nl/?url=${encodeURIComponent(item.fallbackImg.replace(/^https?:\/\//, ''))}&w=800&output=jpg` : '';
+                    grid.insertAdjacentHTML('beforeend', `
+                        <div class="cute-card cute-card-hover overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="h-44 bg-gradient-to-br from-sky-100 to-amber-50 relative overflow-hidden border-b-2 border-sky-100 flex items-center justify-center p-4 text-center">
+                                    <span class="text-xs font-bold text-sky-900">🍽️ ${item.name}</span>
+                                    <img src="${item.realImg}" alt="${item.name}" referrerpolicy="no-referrer"
+                                         data-art-type="${item.artType}"
+                                         data-step="0"
+                                         data-u1="${item.fallbackImg || ''}"
+                                         data-u2="${proxyImg}"
+                                         data-u3="${proxyFallback}"
+                                         onerror="window.__handleImgError(this)"
+                                         class="absolute inset-0 w-full h-full object-cover z-10">
+                                </div>
+                                <div class="p-5 pb-3">
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-sky-100 text-sky-800">${item.badge}</span>
+                                        <span class="text-xs font-black text-emerald-700">${item.price}</span>
+                                    </div>
+                                    <h4 class="font-black text-slate-800 text-base sm:text-lg mb-1">${item.name}</h4>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-700 mb-2">✨ 必點：${item.dish}</p>
+                                    <p class="text-xs text-slate-500 leading-relaxed">${item.tip}</p>
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-3 border-t border-sky-100 flex justify-end">
+                                <a href="${item.map}" target="_blank" rel="noopener noreferrer"
+                                   class="px-4 py-1.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-2xs">
+                                    <i class="fa-solid fa-location-dot"></i> 開啟餐廳地圖
+                                </a>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+
+            // ==================== 匯率與旅遊記帳本 ====================
+            const FX_RATES = { CZK: 1.42, EUR: 36.2, TWD: 1 };
+            const EXP_KEY = 'czat_cute_trip_2026_expenses_v1';
+
+            function updateFxCalc() {
+                const amt = parseFloat(document.getElementById('fx-amount').value) || 0;
+                const curr = document.getElementById('fx-currency').value;
+                const twd = Math.round(amt * FX_RATES[curr]);
+                document.getElementById('fx-result').textContent = `NT$ ${twd.toLocaleString()}`;
+            }
+            document.getElementById('fx-amount').addEventListener('input', updateFxCalc);
+            document.getElementById('fx-currency').addEventListener('change', updateFxCalc);
+
+            function getExpenses() {
+                try { return JSON.parse(localStorage.getItem(EXP_KEY)) || []; } catch (e) { return []; }
+            }
+            function saveExpenses(list) {
+                try { localStorage.setItem(EXP_KEY, JSON.stringify(list)); } catch (e) {}
+                renderExpenses();
+            }
+
+            function renderExpenses() {
+                const list = getExpenses();
+                const container = document.getElementById('expense-list');
+                container.innerHTML = '';
+
+                let totalTwd = 0;
+                list.forEach(item => {
+                    totalTwd += Math.round(item.amount * (FX_RATES[item.curr] || 1));
+                });
+                document.getElementById('total-expense-badge').textContent = `累計花費：NT$ ${totalTwd.toLocaleString()}`;
+
+                if (list.length === 0) {
+                    container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 font-bold">尚未有花費紀錄，上方輸入項目即可開始記帳 🪙</div>`;
+                    return;
+                }
+
+                list.forEach(item => {
+                    const twdVal = Math.round(item.amount * (FX_RATES[item.curr] || 1));
+                    container.insertAdjacentHTML('beforeend', `
+                        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-sky-50/60 border-2 border-sky-100">
+                            <div>
+                                <div class="font-black text-slate-800 text-xs sm:text-sm">${item.title}</div>
+                                <div class="text-[11px] text-slate-400">${item.date}</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-right">
+                                    <div class="font-black text-sky-700 text-xs sm:text-sm">${item.amount} ${item.curr}</div>
+                                    <div class="text-[11px] text-slate-500">≈ NT$ ${twdVal.toLocaleString()}</div>
+                                </div>
+                                <button type="button" data-del-exp="${item.id}" class="del-exp-btn text-slate-400 hover:text-rose-500 p-1.5">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.del-exp-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const updated = getExpenses().filter(i => String(i.id) !== btn.dataset.delExp);
+                        saveExpenses(updated);
+                        showToast('已刪除花費紀錄');
+                    });
+                });
+            }
+
+            document.getElementById('expense-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const title = document.getElementById('exp-title').value.trim();
+                const amount = parseFloat(document.getElementById('exp-amount').value);
+                const curr = document.getElementById('exp-curr').value;
+                if (!title || isNaN(amount) || amount <= 0) return;
+                const list = getExpenses();
+                list.unshift({
+                    id: Date.now(),
+                    title,
+                    amount,
+                    curr,
+                    date: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                });
+                saveExpenses(list);
+                document.getElementById('exp-title').value = '';
+                document.getElementById('exp-amount').value = '';
+                showToast('已記下一筆花費 💰');
+            });
+
+            // ==================== 行前清單與筆記 ====================
+            const defaultChecklist = [
+                { id: 'c1', cat: '🛂 證件與跨國車票憑證', text: '有效台灣晶片護照（效期半年以上，免申根簽證）', checked: true },
+                { id: 'c2', cat: '🛂 證件與跨國車票憑證', text: '星宇航空來回電子機票（12/06 去程、12/11 回程）', checked: false },
+                { id: 'c3', cat: '🛂 證件與跨國車票憑證', text: '跨國交通預訂：RegioJet 巴士、CK Shuttle 接駁、ÖBB 維也納高鐵票', checked: false },
+                { id: 'c4', cat: '🏰 哈修塔特跟團 & 門票確認', text: 'Day 4「哈修塔特 ＆ 奧特城堡一日遊」跟團集合憑證（07:30 歌劇院）', checked: false },
+                { id: 'c5', cat: '🏰 哈修塔特跟團 & 門票確認', text: '維也納美泉宮門票預約、布拉格城堡門票確認', checked: false },
+                { id: 'c6', cat: '🧣 12月聖誕季雪地保暖穿搭', text: '防風厚羽絨外套、發熱衣、毛帽、圍巾與可觸控保暖手套', checked: false },
+                { id: 'c7', cat: '🧣 12月聖誕季雪地保暖穿搭', text: '防滑好走的保暖靴（CK 小鎮石板路與哈修塔特湖區必備）', checked: false },
+                { id: 'c8', cat: '🔌 3C 充電與雙國貨幣', text: '歐規雙圓孔轉接頭（捷克與奧地利通用）、行動電源（隨身攜帶勿託運）', checked: false },
+                { id: 'c9', cat: '🔌 3C 充電與雙國貨幣', text: '海外高回饋信用卡（開通 Apple Pay）＋ 少量歐元現金（可換捷克克朗）', checked: false }
+            ];
+
+            const LIST_KEY = 'czat_cute_trip_2026_checklist_v1';
+            const NOTE_KEY = 'czat_cute_trip_2026_notes_v1';
+
+            function getChecklist() {
+                try { return JSON.parse(localStorage.getItem(LIST_KEY)) || defaultChecklist; } catch (e) { return defaultChecklist; }
+            }
+            function saveChecklist(list) {
+                try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
+                renderChecklist();
+            }
+
+            function renderChecklist() {
+                const list = getChecklist();
+                const container = document.getElementById('checklist-container');
+                container.innerHTML = '';
+
+                const done = list.filter(i => i.checked).length;
+                document.getElementById('checklist-progress').textContent = `已完成 ${done} / ${list.length}`;
+
+                const cats = [...new Set(list.map(i => i.cat))];
+                cats.forEach(cat => {
+                    const items = list.filter(i => i.cat === cat);
+                    const itemsHtml = items.map(item => `
+                        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl border-2 border-sky-100 cursor-pointer transition ${item.checked ? 'bg-emerald-50/60 opacity-75' : 'bg-sky-50/40 hover:bg-white'}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <input type="checkbox" data-task-id="${item.id}" ${item.checked ? 'checked' : ''} class="task-checkbox w-4 h-4 accent-sky-500 rounded cursor-pointer shrink-0">
+                                <span class="text-xs sm:text-sm font-bold ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${item.text}</span>
+                            </div>
+                            ${item.custom ? `<button type="button" data-del-task="${item.id}" class="del-task-btn text-xs px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 font-bold shrink-0">刪除</button>` : ''}
+                        </label>
+                    `).join('');
+
+                    container.insertAdjacentHTML('beforeend', `
+                        <div>
+                            <h4 class="font-black text-sky-900 text-xs sm:text-sm mb-2 px-3.5 py-1 rounded-full bg-sky-100 inline-block">${cat}</h4>
+                            <div class="space-y-2">${itemsHtml}</div>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.task-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const updated = getChecklist().map(i => i.id === cb.dataset.taskId ? { ...i, checked: cb.checked } : i);
+                        saveChecklist(updated);
+                    });
+                });
+
+                document.querySelectorAll('.del-task-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        saveChecklist(getChecklist().filter(i => i.id !== btn.dataset.delTask));
+                    });
+                });
+            }
+
+            document.getElementById('custom-task-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const inp = document.getElementById('new-task-input');
+                const val = inp.value.trim();
+                if (!val) return;
+                const list = getChecklist();
+                list.push({ id: 'custom_' + Date.now(), cat: '✨ 自訂可愛清單', text: val, checked: false, custom: true });
+                inp.value = '';
+                saveChecklist(list);
+                showToast('已新增清單項目 ✨');
+            });
+
+            document.getElementById('reset-checklist-btn').addEventListener('click', () => {
+                saveChecklist(defaultChecklist);
+                showToast('已重設為預設清單');
+            });
+
+            const notesArea = document.getElementById('personal-notes');
+            try {
+                const savedNote = localStorage.getItem(NOTE_KEY);
+                if (savedNote) notesArea.value = savedNote;
+            } catch (e) {}
+            notesArea.addEventListener('input', () => {
+                try { localStorage.setItem(NOTE_KEY, notesArea.value); } catch (e) {}
+                const st = document.getElementById('note-status');
+                st.textContent = '儲存中...';
+                setTimeout(() => { st.textContent = '✓ 已自動儲存'; }, 350);
+            });
+
+            // ==================== 捷克語・德語雙語溝通字卡 ====================
+            const phrasesData = [
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 打招呼與謝謝', zh: '您好！非常謝謝您！', foreign: 'Dobrý den! Moc děkuji!', pronounce: '發音：多布里 登！莫茨 傑庫伊！' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 餐廳結帳', zh: '請問可以刷卡嗎？我要結帳，謝謝。', foreign: 'Mohu platit kartou? Účet, prosím.', pronounce: '發音：莫胡 普拉提特 卡爾托？烏切特，普羅西姆。' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 聖誕市集點餐', zh: '您好，我想要一杯熱紅酒與一個肉桂捲，謝謝！', foreign: 'Dobrý den, jeden svařák a jeden trdelník, prosím!', pronounce: '發音：多布里 登，葉登 斯瓦札克 阿 葉登 特德爾尼克！' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 辦理退稅', zh: '請問這筆消費可以開立退稅單（Tax Free）嗎？', foreign: 'Můžete mi vystavit formulář Tax Free, prosím?', pronounce: '布拉格菠丹妮、水晶店購物出示' },
+                { lang: 'DE', flag: '🇦🇹 德文 · 禮貌打招呼', zh: '您好！請問可以給我一份英文菜單嗎？謝謝。', foreign: 'Grüß Gott! Könnte ich bitte die englische Speisekarte haben? Danke!', pronounce: '發音：格律斯 哥特！奧地利最道地的親切問候' },
+                { lang: 'DE', flag: '🇦🇹 德文 · 咖啡館點餐', zh: '您好，我想要一杯維也納米朗琪咖啡與一塊薩赫蛋糕。', foreign: 'Ich hätte gerne eine Melange und ein Stück Sachertorte, bitte.', pronounce: '維也納中央咖啡館 / 薩赫咖啡館點餐必備' },
+                { lang: 'DE', flag: '🇦🇹 德文 · 餐廳刷卡結帳', zh: '我要買單，請問可以用信用卡付款嗎？', foreign: 'Zahlen, bitte! Kann ich mit Kreditkarte bezahlen?', pronounce: '發音：擦倫，比特！奧地利餐廳桌邊結帳用語' },
+                { lang: 'DE', flag: '🇦🇹 德文 · 問路與跟團集合', zh: '不好意思，請問維也納國家歌劇院（Staatsoper）往哪邊走？', foreign: 'Entschuldigung, wie komme ich zur Wiener Staatsoper?', pronounce: '哈修塔特一日遊集合問路出示' }
+            ];
+
+            function renderPhrases(langFilter = 'all') {
+                const grid = document.getElementById('phrase-grid');
+                grid.innerHTML = '';
+                const list = langFilter === 'all' ? phrasesData : phrasesData.filter(p => p.lang === langFilter);
+                list.forEach((p, idx) => {
+                    grid.insertAdjacentHTML('beforeend', `
+                        <div data-phrase-idx="${idx}"
+                             class="phrase-card cute-card cute-card-hover p-4 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-black px-3 py-0.5 rounded-full bg-sky-100 text-sky-800">${p.flag}</span>
+                                    <span class="text-[11px] font-bold text-amber-600">點擊放大 🔍</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-500 mb-1.5">${p.zh}</p>
+                                <p class="text-base sm:text-lg font-black text-slate-800 leading-snug">${p.foreign}</p>
+                            </div>
+                            <p class="text-[11px] font-bold text-sky-700 mt-3 pt-2 border-t border-sky-100">${p.pronounce}</p>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.phrase-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const item = list[Number(card.dataset.phraseIdx)];
+                        if (!item) return;
+                        document.getElementById('pm-badge').textContent = item.flag;
+                        document.getElementById('pm-zh').textContent = item.zh;
+                        document.getElementById('pm-foreign').textContent = item.foreign;
+                        document.getElementById('pm-pronounce').textContent = item.pronounce;
+                        document.getElementById('phrase-modal').classList.remove('hidden');
+                    });
+                });
+            }
+
+            document.getElementById('close-phrase-modal').addEventListener('click', () => {
+                document.getElementById('phrase-modal').classList.add('hidden');
+            });
+            document.getElementById('phrase-modal').addEventListener('click', () => {
+                document.getElementById('phrase-modal').classList.add('hidden');
+            });
+            document.getElementById('phrase-modal-box').addEventListener('click', e => e.stopPropagation());
+
+            // ==================== 通用導覽與複製事件 ====================
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+                    document.getElementById(`tab-${target}`).classList.remove('hidden');
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+                    btn.classList.add('tab-active');
+                });
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-sky-500', 'text-white', 'shadow-xs');
+                        b.classList.add('bg-sky-50', 'text-sky-700');
+                    });
+                    btn.classList.remove('bg-sky-50', 'text-sky-700');
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow-xs');
+                    renderItinerary(btn.dataset.country);
+                });
+            });
+
+            document.querySelectorAll('.food-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.food-filter').forEach(b => {
+                        b.classList.remove('bg-sky-500', 'text-white');
+                        b.classList.add('bg-sky-50', 'text-sky-700');
+                    });
+                    btn.classList.remove('bg-sky-50', 'text-sky-700');
+                    btn.classList.add('bg-sky-500', 'text-white');
+                    renderFood(btn.dataset.foodCountry);
+                });
+            });
+
+            document.querySelectorAll('.phrase-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.phrase-filter').forEach(b => {
+                        b.classList.remove('bg-sky-500', 'text-white');
+                        b.classList.add('bg-sky-50', 'text-sky-700');
+                    });
+                    btn.classList.remove('bg-sky-50', 'text-sky-700');
+                    btn.classList.add('bg-sky-500', 'text-white');
+                    renderPhrases(btn.dataset.phraseLang);
+                });
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const temp = document.createElement('input');
+                    temp.value = btn.dataset.copy;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast(`已複製 ${btn.dataset.label} ✨`);
+                });
+            });
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').textContent = msg;
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2200);
+            }
+
+            window.__resolveWiki = function (artType, imgEl) {
+                resolveRealWikiPhoto(wikiTitleMap[artType], imgEl);
+            };
+
+            window.__handleImgError = function (imgEl) {
+                if (!imgEl) return;
+                const s = Number(imgEl.dataset.step || 0);
+                const next = imgEl.dataset['u' + (s + 1)];
+                if (next) {
+                    imgEl.dataset.step = String(s + 1);
+                    imgEl.src = next;
+                } else if (!imgEl.dataset.wikiTried) {
+                    imgEl.dataset.wikiTried = '1';
+                    resolveRealWikiPhoto(wikiTitleMap[imgEl.dataset.artType], imgEl);
+                } else {
+                    imgEl.style.display = 'none';
+                }
+            };
+
+            function initApp() {
+                try {
+                    renderItinerary('all');
+                    renderFood('all');
+                    renderExpenses();
+                    renderChecklist();
+                    renderPhrases('all');
+                    updateFxCalc();
+                } catch (err) {
+                    console.error('Init error:', err);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
